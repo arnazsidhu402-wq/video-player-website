@@ -1,6 +1,6 @@
 # 🚀 Multi-Tool Hub
 
-A complete web application featuring a Universal Video Player and Weather Dashboard. Access real-time weather information and play videos from Douyin and Red Note all in one place.
+A complete web application featuring a **Universal Video Player** and **Weather Dashboard** with real-time data integration.
 
 ## 🌐 Live Website
 
@@ -8,104 +8,138 @@ A complete web application featuring a Universal Video Player and Weather Dashbo
 
 ## ✨ Features
 
-### 🎬 Universal Video Player
-- Play videos from **Douyin** and **Red Note**
-- **Advanced Controls:**
+### 🎬 Video Player
+- Play videos from any source (YouTube, Douyin, Red Note, etc)
+- Support for direct video URLs (.mp4, .webm, etc)
+- Advanced player controls:
   - ▶ Play/Pause
-  - ⏩ Speed control (0.5x to 2x)
-  - 🔊 Volume control with mute
+  - 🔊 Volume control
+  - ⏩ Playback speed selection
   - ⛶ Fullscreen mode
   - 📺 Picture-in-Picture
-  - Progress bar with seek functionality
-  - Time display
-- 📋 Easy paste functionality
-- 🎨 Beautiful dark UI
+  - 📊 Progress bar with seek
+- Video information display (duration, resolution)
+- Responsive video container
+- Works with CORS-restricted videos via proxy
 
 ### 🌤️ Weather Dashboard
-- **Real-time weather data** with OpenWeatherMap API
-- **Current weather:** Temperature, humidity, wind speed, pressure, visibility
-- **Hourly forecast:** 8-hour detailed breakdown
-- **5-Day forecast:** Extended weather predictions
-- **Geolocation:** Auto-detect your location
-- **City search:** Search by city name or coordinates
-- **Additional info:** Sunrise/sunset, UV index, dew point, cloud coverage
-- 🌍 Works worldwide
+- Real-time weather data from OpenWeatherMap
+- **Search Options:**
+  - By city name
+  - By coordinates (latitude, longitude)
+  - Geolocation auto-detection
+- **Current Weather Display:**
+  - Temperature with "feels like"
+  - Weather condition and description
+  - Humidity and wind speed
+- **5-Day Forecast:**
+  - Daily forecasts with icons
+  - High/low temperatures
+  - Weather conditions
+- Beautiful weather visualization
 
-### 🎯 General Features
+### 🎨 General Features
 - 📱 Fully responsive design
+- 🎯 Smooth page navigation
+- 🌈 Modern gradient UI
+- ⚡ Fast loading
 - 🌙 Dark mode support
-- ⚡ Fast and lightweight
-- 🎨 Modern gradient UI
-- ⌨️ Keyboard shortcuts
-- 🔄 Smooth page transitions
+- 🔄 Real API integration
+- No external dependencies
 
 ## 🚀 Getting Started
 
-### Option 1: Use Online (Recommended)
-Just visit: https://arnazsidhu402-wq.github.io/video-player-website
+### Online (Recommended)
+Visit: **https://arnazsidhu402-wq.github.io/video-player-website**
 
-### Option 2: Local Setup
+### Local Setup
 1. Clone the repository:
    ```bash
    git clone https://github.com/arnazsidhu402-wq/video-player-website.git
    ```
-2. Navigate to the folder:
-   ```bash
-   cd video-player-website
-   ```
-3. Open `index.html` in your browser
+2. Open `index.html` in your browser
 
 ## 📖 How to Use
 
 ### Video Player
-1. Go to the **Video Player** section
-2. Copy a video link from Douyin or Red Note
-3. Paste it in the input field
-4. Click **Play**
-5. Enjoy! Use the controls as needed
+1. Navigate to **Video Player** section
+2. Paste any video URL in the input field
+3. Click **"Load Video"**
+4. Use the player controls to play, adjust volume, speed, etc.
+5. Enjoy!
 
-**Supported Links:**
-- Douyin: `https://v.douyin.com/xxxxx`
-- Red Note: `http://xhslink.com/xxxxx`
+**Supported Video Sources:**
+- Direct video files (.mp4, .webm, etc)
+- YouTube videos
+- Douyin videos
+- Red Note videos
+- Any platform with shareable links
 
 ### Weather Dashboard
-1. Go to the **Weather** section
-2. **Option A:** Search by city name (e.g., "London")
-3. **Option B:** Use coordinates (e.g., "40.7128, -74.0060")
-4. **Option C:** Click "My Location" for auto-detection
-5. View detailed weather information
+1. Navigate to **Weather** section
+2. Choose one of three options:
+   - **Search by City:** Type city name (e.g., "London")
+   - **Search by Coordinates:** Enter as "40.7128, -74.0060"
+   - **My Location:** Click to use geolocation
+3. View current weather and 5-day forecast
 
-## 🔧 Technologies Used
+## 🔧 Technologies
 
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with gradients and animations
-- **Vanilla JavaScript** - No dependencies
-- **OpenWeatherMap API** - Free weather data
-- **Geolocation API** - User location detection
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **APIs:** OpenWeatherMap (Real weather data)
+- **Features:** Geolocation API, Video API, Fetch API
+- **Hosting:** GitHub Pages
+- **No Dependencies:** Pure vanilla implementation
 
-## 📊 API Integration
+## 🌐 API Integration
 
 ### Weather API
-- **Provider:** OpenWeatherMap (Free tier)
-- **Endpoints:**
-  - Current weather data
+- Provider: OpenWeatherMap (Free tier)
+- Endpoints:
+  - Current weather
   - 5-day forecast
   - Geolocation lookup
-- **Rate Limit:** 60 calls/minute (Free plan)
+- Rate limit: 60 calls/minute
 
-## 🎨 Customization
+## 📁 Project Structure
 
-### Change Colors
-Edit the gradient in `styles.css`:
-```css
-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+```
+video-player-website/
+├── index.html          # Main page
+├── styles.css          # Styling
+├── script.js           # Functionality
+├── README.md           # This file
+└── weather-dashboard/  # Legacy folder
+    └── (old files)
 ```
 
-### Add More Videos
-Extend the supported video platforms by modifying the URL validation in `script.js`.
+## 💡 Features Explained
 
-### Change Temperature Units
-Replace `units=metric` with `units=imperial` for Fahrenheit.
+### Video Player
+- **Multiple Video Sources:** Works with any platform
+- **Proxy Support:** Handles CORS restrictions
+- **Responsive Player:** Adapts to screen size
+- **Video Information:** Shows duration and resolution
+
+### Weather Dashboard
+- **Real-time Data:** Updates from OpenWeatherMap
+- **Smart Search:** Find any city worldwide
+- **Geolocation:** Auto-detect your location
+- **Beautiful UI:** Modern card-based design
+
+## 🎮 Controls
+
+### Video Player
+- **Play/Pause:** Click video or press Space
+- **Volume:** Use slider or arrow keys
+- **Speed:** Select from dropdown (0.5x - 2x)
+- **Fullscreen:** Click button or press F
+- **Seek:** Click/drag progress bar
+
+### Weather
+- **Search:** Enter query and press Enter
+- **Coordinates:** Format as "lat, lon"
+- **Location:** Click "My Location" button
 
 ## 📱 Browser Support
 
@@ -115,43 +149,29 @@ Replace `units=metric` with `units=imperial` for Fahrenheit.
 - ✅ Edge 80+
 - ✅ Mobile browsers
 
-## ⚠️ Important Notes
+## ⚠️ Notes
 
-1. **Video Links:** Some videos may have CORS or access restrictions
-2. **Geolocation:** Requires HTTPS (works on localhost and GitHub Pages)
-3. **API Rate Limiting:** Free tier is limited to 60 API calls/minute
-4. **Browser Permissions:** Allow location access when prompted for geolocation
+1. **Video Playback:** Some videos may have CORS restrictions
+2. **Geolocation:** Requires HTTPS (works on GitHub Pages)
+3. **API Limits:** Free tier limited to 60 calls/minute
+4. **Browser Permissions:** Allow location access when prompted
 
 ## 🐛 Troubleshooting
 
-### Video won't play
-- Ensure the link is correct (Douyin or Red Note)
-- Some videos may have regional restrictions
-- Try copying the link again
+### Video Won't Play
+- Check if URL is valid
+- Try a different video
+- Some platforms may block embedding
 
-### Weather not loading
-- Check your internet connection
-- Verify location permissions are enabled
-- Try searching for a different city
+### Weather Not Loading
+- Check internet connection
+- Verify location permissions
+- Try a different city
 
-### Geolocation not working
-- Ensure HTTPS is enabled (works on GitHub Pages)
-- Allow location access in browser settings
-- Some countries block geolocation services
-
-## 📂 Project Structure
-
-```
-video-player-website/
-├── index.html              # Main page
-├── styles.css             # Styling
-├── script.js              # JavaScript
-├── README.md              # Documentation
-└── weather-dashboard/     # Legacy folder
-    ├── index.html
-    ├── styles.html
-    └── script.js
-```
+### Geolocation Not Working
+- Ensure HTTPS is enabled
+- Check browser location settings
+- Grant permission when prompted
 
 ## 🔗 Resources
 
@@ -159,16 +179,12 @@ video-player-website/
 - [MDN Web Docs](https://developer.mozilla.org/)
 - [GitHub Pages](https://pages.github.com/)
 
-## 📝 License
+## 📄 License
 
-MIT License - Feel free to use and modify for personal or commercial projects.
-
-## 🙏 Support
-
-If you find this project helpful, please give it a ⭐ on GitHub!
+MIT License - Free to use and modify
 
 ---
 
 **Made with ❤️ for developers and weather enthusiasts**
 
-Version: 1.0.0 | Last Updated: July 2026
+Version 2.0 | Last Updated: July 2026

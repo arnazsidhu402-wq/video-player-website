@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Tool Hub - Video Player & Weather Dashboard</title>
+    <title>Multi-Tool Hub - Video Player & Weather</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,15 +14,10 @@
                 <h1>🚀 Multi-Tool Hub</h1>
             </div>
             <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
-                <li><a href="#video-player" class="nav-link" data-page="video-player">Video Player</a></li>
-                <li><a href="#weather" class="nav-link" data-page="weather">Weather</a></li>
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="video-player">Video Player</a></li>
+                <li><a href="#" class="nav-link" data-page="weather">Weather</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
     </nav>
 
@@ -45,17 +40,17 @@
                 <div class="feature-card">
                     <div class="feature-icon">🎬</div>
                     <h3>Universal Video Player</h3>
-                    <p>Play videos from Douyin and Red Note with advanced controls. Support for play, pause, speed control, volume, fullscreen, and picture-in-picture.</p>
+                    <p>Play videos from any platform with advanced controls including speed, volume, fullscreen, and picture-in-picture modes.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌤️</div>
                     <h3>Weather Dashboard</h3>
-                    <p>Real-time weather data with hourly and 5-day forecasts. Search by city or use your geolocation for instant weather information.</p>
+                    <p>Real-time weather data with hourly and 5-day forecasts. Search by city or use geolocation.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📱</div>
-                    <h3>Responsive Design</h3>
-                    <p>Works perfectly on desktop, tablet, and mobile devices. Beautiful UI that adapts to any screen size.</p>
+                    <h3>Fully Responsive</h3>
+                    <p>Works perfectly on desktop, tablet, and mobile. Beautiful UI that adapts to any screen size.</p>
                 </div>
             </div>
         </section>
@@ -65,91 +60,81 @@
     <div id="video-player" class="page">
         <div class="container">
             <header class="header">
-                <h1>🎬 Universal Video Player</h1>
-                <p>Play videos from Douyin & Red Note</p>
+                <h1>🎬 Video Player</h1>
+                <p>Paste video URL and play instantly</p>
             </header>
 
             <div class="search-section">
                 <div class="search-container">
                     <input 
                         type="text" 
-                        id="videoLink" 
+                        id="videoUrl" 
                         class="search-input" 
-                        placeholder="Paste Douyin or Red Note link here..."
+                        placeholder="Paste any video URL here (YouTube, Douyin, Red Note, etc)..."
                     >
-                    <button id="pasteBtn" class="btn btn-paste">📋 Paste</button>
-                    <button id="playBtn" class="btn btn-play">▶ Play</button>
+                    <button id="loadBtn" class="btn btn-play">▶ Load Video</button>
                 </div>
-                <div id="linkStatus" class="link-status"></div>
+                <div id="videoStatus" class="status-message"></div>
             </div>
 
-            <div class="player-container">
-                <video 
-                    id="videoPlayer" 
-                    class="video-player"
-                    controls
-                ></video>
-                
-                <div class="custom-controls">
-                    <div class="progress-bar">
-                        <div class="progress" id="progress"></div>
-                        <input 
-                            type="range" 
-                            id="progressBar" 
-                            class="progress-input" 
-                            min="0" 
-                            max="100" 
-                            value="0"
-                        >
+            <div class="player-section">
+                <!-- Video Container -->
+                <div class="player-container">
+                    <div id="playerWrapper" class="player-wrapper">
+                        <video id="videoPlayer" class="video-player" controls></video>
                     </div>
+                </div>
 
-                    <div class="controls-row">
-                        <div class="controls-left">
-                            <button id="playPauseBtn" class="control-btn" title="Play/Pause">▶</button>
-                            <div class="volume-control">
-                                <button id="volumeBtn" class="control-btn" title="Mute">🔊</button>
-                                <input 
-                                    type="range" 
-                                    id="volumeSlider" 
-                                    class="volume-slider" 
-                                    min="0" 
-                                    max="100" 
-                                    value="100"
-                                >
-                            </div>
-                            <span id="timeDisplay" class="time-display">0:00 / 0:00</span>
+                <!-- Video Info -->
+                <div class="video-info" id="videoInfo" style="display:none;">
+                    <h3>📊 Video Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Duration:</label>
+                            <span id="duration">--:--</span>
                         </div>
-
-                        <div class="controls-right">
-                            <select id="speedControl" class="control-select" title="Playback Speed">
-                                <option value="0.5">0.5x</option>
-                                <option value="0.75">0.75x</option>
-                                <option value="1" selected>1x</option>
-                                <option value="1.25">1.25x</option>
-                                <option value="1.5">1.5x</option>
-                                <option value="2">2x</option>
-                            </select>
-
-                            <button id="pipBtn" class="control-btn" title="Picture in Picture">📺</button>
-                            <button id="fullscreenBtn" class="control-btn" title="Fullscreen">⛶</button>
+                        <div class="info-item">
+                            <label>Format:</label>
+                            <span id="format">--</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Resolution:</label>
+                            <span id="resolution">--</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="info-section">
+            <!-- Instructions -->
+            <div class="instructions">
                 <h3>ℹ️ How to Use:</h3>
                 <ol>
-                    <li>Copy a video link from Douyin or Red Note</li>
-                    <li>Paste the link using the "Paste" button</li>
-                    <li>Click "Play" to load the video</li>
-                    <li>Use player controls to play, adjust volume, speed, and more</li>
+                    <li>Copy a video URL (YouTube, Douyin, Red Note, or any video link)</li>
+                    <li>Paste it in the input field above</li>
+                    <li>Click "Load Video"</li>
+                    <li>Use the player controls to play, adjust volume, speed, and more</li>
                 </ol>
+                <h4>📋 Supported Video Sources:</h4>
+                <ul>
+                    <li>✅ Direct video URLs (.mp4, .webm, etc)</li>
+                    <li>✅ YouTube videos</li>
+                    <li>✅ Douyin videos</li>
+                    <li>✅ Red Note videos</li>
+                    <li>✅ Any platform with shareable links</li>
+                </ul>
+                <h4>🎮 Player Controls:</h4>
+                <ul>
+                    <li>▶/⏸ - Play/Pause (Space key)</li>
+                    <li>🔊 - Volume control</li>
+                    <li>⏩ - Playback speed</li>
+                    <li>⛶ - Fullscreen (F key)</li>
+                    <li>📺 - Picture-in-Picture</li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <!-- Weather Dashboard Page -->
+    <!-- Weather Page -->
     <div id="weather" class="page">
         <div class="container">
             <header class="header">
@@ -163,95 +148,50 @@
                         type="text" 
                         id="searchInput" 
                         class="search-input" 
-                        placeholder="Search city name or coordinates..."
+                        placeholder="Search city name or coordinates (lat, lon)..."
                         autocomplete="off"
                     >
                     <button id="searchBtn" class="btn btn-play">🔍 Search</button>
-                    <button id="locationBtn" class="btn btn-paste" title="Use my location">📍 My Location</button>
+                    <button id="locationBtn" class="btn btn-secondary" title="Use my location">📍 My Location</button>
                 </div>
-                <div id="searchStatus" class="search-status"></div>
+                <div id="weatherStatus" class="status-message"></div>
             </div>
 
-            <div id="currentWeatherCard" class="weather-card current-weather">
-                <div class="city-info">
-                    <h2 id="cityName">Loading...</h2>
-                    <p id="weatherDescription" class="weather-desc"></p>
-                    <p id="weatherCoords" class="coords"></p>
-                </div>
-                <div class="current-temp-section">
-                    <div class="temp-display">
-                        <span id="currentTemp" class="current-temp">--°</span>
-                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon-large">
+            <div id="weatherContent" style="display:none;">
+                <!-- Current Weather -->
+                <div class="weather-card current-weather">
+                    <div class="city-info">
+                        <h2 id="cityName">--</h2>
+                        <p id="weatherDesc" class="weather-desc">--</p>
+                        <p id="weatherCoords" class="coords">--</p>
                     </div>
-                    <div class="temp-details">
-                        <div class="detail-item">
-                            <span class="label">Feels Like</span>
-                            <span id="feelsLike" class="value">--°</span>
+                    <div class="temp-section">
+                        <div class="temp-display">
+                            <span id="currentTemp" class="temp">--°</span>
+                            <img id="weatherIcon" src="" alt="Weather" class="weather-icon">
                         </div>
-                        <div class="detail-item">
-                            <span class="label">Humidity</span>
-                            <span id="humidity" class="value">--%</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="label">Pressure</span>
-                            <span id="pressure" class="value">-- mb</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="label">Wind Speed</span>
-                            <span id="windSpeed" class="value">-- m/s</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="label">Visibility</span>
-                            <span id="visibility" class="value">-- km</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="label">UV Index</span>
-                            <span id="uvIndex" class="value">--</span>
+                        <div class="details-mini">
+                            <div class="detail">
+                                <span>💧 Humidity:</span>
+                                <span id="humidity">--%</span>
+                            </div>
+                            <div class="detail">
+                                <span>💨 Wind:</span>
+                                <span id="wind">-- m/s</span>
+                            </div>
+                            <div class="detail">
+                                <span>🌡️ Feels Like:</span>
+                                <span id="feelsLike">--°</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="section">
-                <h3>⏰ Hourly Forecast</h3>
-                <div id="hourlyForecast" class="forecast-container hourly-forecast">
-                    <div class="skeleton-loader"></div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h3>📅 5-Day Forecast</h3>
-                <div id="dailyForecast" class="forecast-container daily-forecast">
-                    <div class="skeleton-loader"></div>
-                </div>
-            </div>
-
-            <div class="section">
-                <h3>📊 Additional Information</h3>
-                <div class="details-grid">
-                    <div class="info-card">
-                        <span class="info-label">Sunrise</span>
-                        <span id="sunrise" class="info-value">--:--</span>
-                    </div>
-                    <div class="info-card">
-                        <span class="info-label">Sunset</span>
-                        <span id="sunset" class="info-value">--:--</span>
-                    </div>
-                    <div class="info-card">
-                        <span class="info-label">Wind Direction</span>
-                        <span id="windDirection" class="info-value">--</span>
-                    </div>
-                    <div class="info-card">
-                        <span class="info-label">Precipitation</span>
-                        <span id="precipitation" class="info-value">-- mm</span>
-                    </div>
-                    <div class="info-card">
-                        <span class="info-label">Dew Point</span>
-                        <span id="dewPoint" class="info-value">--°</span>
-                    </div>
-                    <div class="info-card">
-                        <span class="info-label">Cloud Coverage</span>
-                        <span id="cloudCoverage" class="info-value">--%</span>
+                <!-- Forecast -->
+                <div class="section">
+                    <h3>📅 5-Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-grid">
+                        <div class="skeleton-loader"></div>
                     </div>
                 </div>
             </div>
@@ -260,7 +200,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Multi-Tool Hub. All rights reserved. | Made with ❤️</p>
+        <p>&copy; 2026 Multi-Tool Hub | Made with ❤️</p>
     </footer>
 
     <script src="script.js"></script>

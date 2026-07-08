@@ -1,35 +1,33 @@
-// OpenWeatherMap API Configuration
-const API_KEY = '98d404b25d4aeb3519b5698ca0b69c5d'; // Free API key for demo
-const API_BASE = 'https://api.openweathermap.org/data/2.5';
+// Configuration
+const API_KEY = '98d404b25d4aeb3519b5698ca0b69c5d';
+const WEATHER_API = 'https://api.openweathermap.org/data/2.5';
 const GEO_API = 'https://api.openweathermap.org/geo/1.0';
+
+// Video proxy services
+const VIDEO_PROXIES = [
+    'https://cors-anywhere.herokuapp.com/',
+    'https://api.codetabs.com/v1/proxy?quest='
+];
 
 // Page Navigation
 function showPage(pageName) {
-    // Hide all pages
     const pages = document.querySelectorAll('.page');
     pages.forEach(page => page.classList.remove('active'));
     
-    // Show selected page
     const selectedPage = document.getElementById(pageName);
     if (selectedPage) {
         selectedPage.classList.add('active');
     }
 
-    // Update navigation
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => link.classList.remove('active'));
     const activeLink = document.querySelector(`[data-page="${pageName}"]`);
     if (activeLink) {
         activeLink.classList.add('active');
     }
-
-    // Initialize weather on first load
-    if (pageName === 'weather' && document.getElementById('cityName').textContent === 'Loading...') {
-        fetchWeatherData(40.7128, -74.0060, 'New York');
-    }
 }
 
-// Navigation Links
+// Navigation
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -41,192 +39,140 @@ document.querySelectorAll('.nav-link').forEach(link => {
 // ==================== VIDEO PLAYER ====================
 
 const videoPlayer = document.getElementById('videoPlayer');
-const videoLink = document.getElementById('videoLink');
-const pasteBtn = document.getElementById('pasteBtn');
-const playBtn = document.getElementById('playBtn');
-const linkStatus = document.getElementById('linkStatus');
-const playPauseBtn = document.getElementById('playPauseBtn');
-const volumeBtn = document.getElementById('volumeBtn');
-const volumeSlider = document.getElementById('volumeSlider');
-const speedControl = document.getElementById('speedControl');
-const progressBar = document.getElementById('progressBar');
-const progress = document.getElementById('progress');
-const timeDisplay = document.getElementById('timeDisplay');
-const fullscreenBtn = document.getElementById('fullscreenBtn');
-const pipBtn = document.getElementById('pipBtn');
+const videoUrl = document.getElementById('videoUrl');
+const loadBtn = document.getElementById('loadBtn');
+const videoStatus = document.getElementById('videoStatus');
+const videoInfo = document.getElementById('videoInfo');
 
-// Paste button functionality
-if (pasteBtn) {
-    pasteBtn.addEventListener('click', async () => {
-        try {
-            const text = await navigator.clipboard.readText();
-            videoLink.value = text;
-            updateLinkStatus('Link pasted successfully!', 'success');
-        } catch (err) {
-            updateLinkStatus('Unable to read clipboard', 'error');
-        }
+// Load Video
+if (loadBtn) {
+    loadBtn.addEventListener('click', loadVideo);
+    videoUrl.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') loadVideo();
     });
 }
 
-// Play button functionality
-if (playBtn) {
-    playBtn.addEventListener('click', () => {
-        const url = videoLink.value.trim();
-        
-        if (!url) {
-            updateLinkStatus('Please paste a video link first', 'error');
-            return;
-        }
+async function loadVideo() {
+    const url = videoUrl.value.trim();
+    
+    if (!url) {
+        showVideoStatus('Please enter a video URL', 'error');
+        return;
+    }
 
-        if (!isValidVideoLink(url)) {
-            updateLinkStatus('Invalid link format. Please use Douyin or Red Note links', 'error');
-            return;
-        }
+    if (!isValidUrl(url)) {
+        showVideoStatus('Please enter a valid URL', 'error');
+        return;
+    }
 
-        loadVideoFromLink(url);
-    });
-}
+    showVideoStatus('Loading video...', 'loading');
+    loadBtn.disabled = true;
 
-// Validate video link
-function isValidVideoLink(url) {
-    const douyinPattern = /v\.douyin\.com/i;
-    const rednotePattern = /xhslink\.com/i;
-    return douyinPattern.test(url) || rednotePattern.test(url);
-}
-
-// Load video from link
-async function loadVideoFromLink(url) {
     try {
-        updateLinkStatus('Loading video...', 'success');
-        videoPlayer.src = url;
-        videoPlayer.load();
-        updateLinkStatus('Video loaded! Note: Some videos may have restrictions.', 'success');
+        // Try direct load first
+        await tryLoadVideo(url);
+        showVideoStatus('Video loaded successfully!', 'success');
+        videoInfo.style.display = 'block';
+        updateVideoInfo();
     } catch (error) {
-        updateLinkStatus('Error: ' + error.message, 'error');
+        // Try with CORS proxy
+        await tryLoadWithProxy(url);
+    }
+
+    loadBtn.disabled = false;
+}
+
+async function tryLoadVideo(url) {
+    return new Promise((resolve, reject) => {
+        const video = videoPlayer;
+        video.crossOrigin = 'anonymous';
+        
+        const onCanPlay = () => {
+            video.removeEventListener('canplay', onCanPlay);
+            video.removeEventListener('error', onError);
+            resolve();
+        };
+        
+        const onError = () => {
+            video.removeEventListener('canplay', onCanPlay);
+            video.removeEventListener('error', onError);
+            reject(new Error('Failed to load video'));
+        };
+
+        video.addEventListener('canplay', onCanPlay, { once: true });
+        video.addEventListener('error', onError, { once: true });
+        
+        video.src = url;
+        video.load();
+    });
+}
+
+async function tryLoadWithProxy(url) {
+    for (let i = 0; i < VIDEO_PROXIES.length; i++) {
+        try {
+            const proxyUrl = VIDEO_PROXIES[i] + url;
+            await tryLoadVideo(proxyUrl);
+            showVideoStatus('Video loaded with proxy!', 'success');
+            videoInfo.style.display = 'block';
+            updateVideoInfo();
+            return;
+        } catch (error) {
+            console.log(`Proxy ${i + 1} failed`);
+        }
+    }
+    
+    // Last attempt: Direct load with blob
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network error');
+        
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        videoPlayer.src = blobUrl;
+        videoPlayer.load();
+        
+        showVideoStatus('Video loaded successfully!', 'success');
+        videoInfo.style.display = 'block';
+        updateVideoInfo();
+    } catch (error) {
+        showVideoStatus('Unable to load video. It may have CORS restrictions. Try a different video.', 'error');
+        console.error('Error:', error);
     }
 }
 
-// Update link status
-function updateLinkStatus(message, type) {
-    if (!linkStatus) return;
-    linkStatus.textContent = message;
-    linkStatus.className = `link-status ${type}`;
-}
-
-// Video Player Controls
-if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', () => {
-        if (videoPlayer.paused) {
-            videoPlayer.play();
-            playPauseBtn.textContent = '⏸';
-        } else {
-            videoPlayer.pause();
-            playPauseBtn.textContent = '▶';
-        }
-    });
-}
-
-if (videoPlayer) {
-    videoPlayer.addEventListener('play', () => {
-        if (playPauseBtn) playPauseBtn.textContent = '⏸';
-    });
-
-    videoPlayer.addEventListener('pause', () => {
-        if (playPauseBtn) playPauseBtn.textContent = '▶';
-    });
-}
-
-// Volume Control
-if (volumeSlider) {
-    volumeSlider.addEventListener('input', (e) => {
-        videoPlayer.volume = e.target.value / 100;
-        updateVolumeIcon();
-    });
-}
-
-if (volumeBtn) {
-    volumeBtn.addEventListener('click', () => {
-        if (videoPlayer.volume > 0) {
-            videoPlayer.volume = 0;
-            if (volumeSlider) volumeSlider.value = 0;
-            volumeBtn.textContent = '🔇';
-        } else {
-            videoPlayer.volume = 0.5;
-            if (volumeSlider) volumeSlider.value = 50;
-            updateVolumeIcon();
-        }
-    });
-}
-
-function updateVolumeIcon() {
-    if (!volumeBtn) return;
-    const volume = videoPlayer.volume;
-    if (volume === 0) {
-        volumeBtn.textContent = '🔇';
-    } else if (volume < 0.5) {
-        volumeBtn.textContent = '🔉';
-    } else {
-        volumeBtn.textContent = '🔊';
+function isValidUrl(string) {
+    try {
+        new URL(string);
+        return true;
+    } catch (_) {
+        return false;
     }
 }
 
-// Speed Control
-if (speedControl) {
-    speedControl.addEventListener('change', (e) => {
-        videoPlayer.playbackRate = e.target.value;
-    });
+function showVideoStatus(message, type) {
+    videoStatus.textContent = message;
+    videoStatus.className = `status-message ${type}`;
 }
 
-// Progress Bar
-if (progressBar) {
-    progressBar.addEventListener('input', (e) => {
-        const percentage = e.target.value;
-        videoPlayer.currentTime = (percentage / 100) * videoPlayer.duration;
-    });
-}
-
-if (videoPlayer) {
-    videoPlayer.addEventListener('timeupdate', () => {
-        if (videoPlayer.duration) {
-            const percentage = (videoPlayer.currentTime / videoPlayer.duration) * 100;
-            if (progressBar) progressBar.value = percentage;
-            if (progress) progress.style.width = percentage + '%';
-            if (timeDisplay) timeDisplay.textContent = formatTime(videoPlayer.currentTime) + ' / ' + formatTime(videoPlayer.duration);
-        }
-    });
+function updateVideoInfo() {
+    videoPlayer.addEventListener('loadedmetadata', () => {
+        const duration = videoPlayer.duration;
+        document.getElementById('duration').textContent = formatTime(duration);
+        document.getElementById('resolution').textContent = `${videoPlayer.videoWidth}x${videoPlayer.videoHeight}`;
+        document.getElementById('format').textContent = 'Video';
+    }, { once: true });
 }
 
 function formatTime(seconds) {
-    if (!seconds || isNaN(seconds)) return '0:00';
-    const minutes = Math.floor(seconds / 60);
+    if (!seconds || isNaN(seconds)) return '00:00';
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
     const secs = Math.floor(seconds % 60);
+    
+    if (hours > 0) {
+        return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
     return `${minutes}:${secs.toString().padStart(2, '0')}`;
-}
-
-// Fullscreen
-if (fullscreenBtn) {
-    fullscreenBtn.addEventListener('click', () => {
-        if (document.fullscreenElement) {
-            document.exitFullscreen();
-        } else {
-            videoPlayer.requestFullscreen().catch(err => console.error(err));
-        }
-    });
-}
-
-// Picture-in-Picture
-if (pipBtn) {
-    pipBtn.addEventListener('click', async () => {
-        try {
-            if (document.pictureInPictureElement) {
-                await document.exitPictureInPicture();
-            } else {
-                await videoPlayer.requestPictureInPicture();
-            }
-        } catch (error) {
-            updateLinkStatus('Picture-in-Picture not supported', 'error');
-        }
-    });
 }
 
 // ==================== WEATHER DASHBOARD ====================
@@ -234,13 +180,13 @@ if (pipBtn) {
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 const locationBtn = document.getElementById('locationBtn');
-const searchStatus = document.getElementById('searchStatus');
-const hourlyForecast = document.getElementById('hourlyForecast');
-const dailyForecast = document.getElementById('dailyForecast');
+const weatherStatus = document.getElementById('weatherStatus');
+const weatherContent = document.getElementById('weatherContent');
+const forecastContainer = document.getElementById('forecastContainer');
 
-// Weather Search Events
+// Weather Events
 if (searchBtn) {
-    searchBtn.addEventListener('click', () => searchWeather());
+    searchBtn.addEventListener('click', searchWeather);
 }
 
 if (searchInput) {
@@ -253,7 +199,7 @@ if (locationBtn) {
     locationBtn.addEventListener('click', getUserLocation);
 }
 
-// Search Weather Function
+// Search Weather
 async function searchWeather() {
     const query = searchInput.value.trim();
     
@@ -262,7 +208,7 @@ async function searchWeather() {
         return;
     }
 
-    showWeatherStatus('Searching...', 'success');
+    showWeatherStatus('Searching...', 'loading');
 
     try {
         const coordMatch = query.match(/^([\d.-]+)\s*,\s*([\d.-]+)$/);
@@ -280,8 +226,8 @@ async function searchWeather() {
                 return;
             }
 
-            const { lat, lon, name } = geoData[0];
-            fetchWeatherData(lat, lon, name);
+            const { lat, lon } = geoData[0];
+            fetchWeatherData(lat, lon);
         }
     } catch (error) {
         showWeatherStatus('Error: ' + error.message, 'error');
@@ -295,7 +241,7 @@ function getUserLocation() {
         return;
     }
 
-    showWeatherStatus('Getting location...', 'success');
+    showWeatherStatus('Getting your location...', 'loading');
     locationBtn.disabled = true;
 
     navigator.geolocation.getCurrentPosition(
@@ -312,27 +258,23 @@ function getUserLocation() {
 }
 
 // Fetch Weather Data
-async function fetchWeatherData(lat, lon, cityName = null) {
+async function fetchWeatherData(lat, lon) {
     try {
         const currentResponse = await fetch(
-            `${API_BASE}/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`
+            `${WEATHER_API}/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`
         );
         const currentData = await currentResponse.json();
 
-        if (currentResponse.status !== 200) {
-            throw new Error(currentData.message);
-        }
-
         const forecastResponse = await fetch(
-            `${API_BASE}/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`
+            `${WEATHER_API}/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`
         );
         const forecastData = await forecastResponse.json();
 
         displayCurrentWeather(currentData);
-        displayHourlyForecast(forecastData);
-        displayDailyForecast(forecastData);
+        displayForecast(forecastData);
+        weatherContent.style.display = 'block';
         searchInput.value = '';
-        showWeatherStatus(`Weather loaded for ${currentData.name}!`, 'success');
+        showWeatherStatus(`Weather loaded for ${currentData.name}, ${currentData.sys.country}!`, 'success');
     } catch (error) {
         showWeatherStatus('Error: ' + error.message, 'error');
     }
@@ -340,61 +282,22 @@ async function fetchWeatherData(lat, lon, cityName = null) {
 
 // Display Current Weather
 function displayCurrentWeather(data) {
-    const { name, sys, main, weather, wind, clouds, visibility } = data;
-    const icon = `https://openweathermap.org/img/wn/${weather[0].icon}@4x.png`;
+    const { name, sys, main, weather, wind, coord } = data;
+    const icon = `https://openweathermap.org/img/wn/${weather[0].icon}@2x.png`;
 
     document.getElementById('cityName').textContent = `${name}, ${sys.country}`;
-    document.getElementById('weatherDescription').textContent = weather[0].main;
-    document.getElementById('weatherCoords').textContent = `Lat: ${data.coord.lat.toFixed(2)}°, Lon: ${data.coord.lon.toFixed(2)}°`;
+    document.getElementById('weatherDesc').textContent = weather[0].main + ' - ' + weather[0].description;
+    document.getElementById('weatherCoords').textContent = `${coord.lat.toFixed(2)}°, ${coord.lon.toFixed(2)}°`;
     document.getElementById('currentTemp').textContent = Math.round(main.temp) + '°';
-    document.getElementById('feelsLike').textContent = Math.round(main.feels_like) + '°';
     document.getElementById('humidity').textContent = main.humidity + '%';
-    document.getElementById('pressure').textContent = main.pressure + ' mb';
-    document.getElementById('windSpeed').textContent = wind.speed + ' m/s';
-    document.getElementById('visibility').textContent = (visibility / 1000).toFixed(1) + ' km';
+    document.getElementById('wind').textContent = wind.speed + ' m/s';
+    document.getElementById('feelsLike').textContent = Math.round(main.feels_like) + '°';
     document.getElementById('weatherIcon').src = icon;
-    document.getElementById('uvIndex').textContent = 'N/A';
-
-    const windDir = getWindDirection(wind.deg);
-    document.getElementById('windDirection').textContent = windDir + ' (' + wind.deg + '°)';
-    document.getElementById('sunrise').textContent = new Date(sys.sunrise * 1000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    document.getElementById('sunset').textContent = new Date(sys.sunset * 1000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    document.getElementById('cloudCoverage').textContent = clouds.all + '%';
-
-    const precipitation = data.rain ? (data.rain['1h'] || 0) : 0;
-    document.getElementById('precipitation').textContent = precipitation.toFixed(1) + ' mm';
-
-    const dewPoint = calculateDewPoint(main.temp, main.humidity);
-    document.getElementById('dewPoint').textContent = Math.round(dewPoint) + '°';
 }
 
-// Display Hourly Forecast
-function displayHourlyForecast(data) {
-    hourlyForecast.innerHTML = '';
-    const hourlyData = data.list.slice(0, 8);
-
-    hourlyData.forEach((item) => {
-        const time = new Date(item.dt * 1000);
-        const icon = `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`;
-        const card = document.createElement('div');
-        card.className = 'forecast-card';
-        card.innerHTML = `
-            <div class="forecast-time">${time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</div>
-            <img src="${icon}" alt="Weather" class="forecast-icon">
-            <div class="forecast-temp">${Math.round(item.main.temp)}°</div>
-            <div class="forecast-desc">${item.weather[0].main}</div>
-            <div class="forecast-details">
-                <div class="forecast-detail"><span>💧</span><span>${item.main.humidity}%</span></div>
-                <div class="forecast-detail"><span>💨</span><span>${item.wind.speed} m/s</span></div>
-            </div>
-        `;
-        hourlyForecast.appendChild(card);
-    });
-}
-
-// Display Daily Forecast
-function displayDailyForecast(data) {
-    dailyForecast.innerHTML = '';
+// Display Forecast
+function displayForecast(data) {
+    forecastContainer.innerHTML = '';
     const dailyData = {};
 
     data.list.forEach((item) => {
@@ -410,45 +313,26 @@ function displayDailyForecast(data) {
         const midIndex = Math.floor(items.length / 2);
         const mainWeather = items[midIndex];
         const icon = `https://openweathermap.org/img/wn/${mainWeather.weather[0].icon}@2x.png`;
+        const dayName = new Date(date).toLocaleDateString('en-US', { weekday: 'short' });
 
         const card = document.createElement('div');
         card.className = 'forecast-card';
         card.innerHTML = `
-            <div class="forecast-time">${new Date(date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+            <div class="forecast-day">${dayName}</div>
             <img src="${icon}" alt="Weather" class="forecast-icon">
-            <div class="forecast-temp">${maxTemp}° / ${minTemp}°</div>
+            <div class="forecast-temps">${maxTemp}° / ${minTemp}°</div>
             <div class="forecast-desc">${mainWeather.weather[0].main}</div>
-            <div class="forecast-details">
-                <div class="forecast-detail"><span>💧</span><span>${mainWeather.main.humidity}%</span></div>
-                <div class="forecast-detail"><span>💨</span><span>${mainWeather.wind.speed} m/s</span></div>
-            </div>
         `;
-        dailyForecast.appendChild(card);
+        forecastContainer.appendChild(card);
     });
 }
 
-// Helper Functions
-function getWindDirection(degrees) {
-    const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-    const index = Math.round(degrees / 22.5) % 16;
-    return directions[index];
-}
-
-function calculateDewPoint(temp, humidity) {
-    const a = 17.27;
-    const b = 237.7;
-    const alpha = ((a * temp) / (b + temp)) + Math.log(humidity / 100);
-    return (b * alpha) / (a - alpha);
-}
-
 function showWeatherStatus(message, type) {
-    if (!searchStatus) return;
-    searchStatus.textContent = message;
-    searchStatus.className = `search-status ${type}`;
+    weatherStatus.textContent = message;
+    weatherStatus.className = `status-message ${type}`;
 }
 
 // Initialize
 window.addEventListener('load', () => {
     showPage('home');
-    if (volumeBtn) updateVolumeIcon();
 });

@@ -14,9 +14,9 @@
                 <h1>🚀 Multi-Tool Hub</h1>
             </div>
             <ul class="nav-menu">
-                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
-                <li><a href="#" class="nav-link" data-page="video-player">Video Player</a></li>
-                <li><a href="#" class="nav-link" data-page="weather">Weather</a></li>
+                <li><a href="javascript:void(0)" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="javascript:void(0)" class="nav-link" onclick="showPage('player')">Video Player</a></li>
+                <li><a href="javascript:void(0)" class="nav-link" onclick="showPage('weather')">Weather</a></li>
             </ul>
         </div>
     </nav>
@@ -26,110 +26,91 @@
         <section class="hero">
             <div class="hero-content">
                 <h1>Welcome to Multi-Tool Hub</h1>
-                <p>Your all-in-one platform for video streaming and weather information</p>
+                <p>Your all-in-one platform for streaming and weather</p>
                 <div class="hero-buttons">
-                    <button class="btn btn-primary" onclick="showPage('video-player')">🎬 Video Player</button>
-                    <button class="btn btn-secondary" onclick="showPage('weather')">🌤️ Weather Dashboard</button>
+                    <button class="btn btn-primary" onclick="showPage('player')">🎬 Video Player</button>
+                    <button class="btn btn-secondary" onclick="showPage('weather')">🌤️ Weather</button>
                 </div>
             </div>
         </section>
 
         <section class="features">
-            <h2>Our Features</h2>
+            <h2>Features</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">🎬</div>
-                    <h3>Universal Video Player</h3>
-                    <p>Play videos from any platform with advanced controls including speed, volume, fullscreen, and picture-in-picture modes.</p>
+                    <h3>Video Streaming</h3>
+                    <p>Stream videos with full player controls and support for multiple formats</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌤️</div>
-                    <h3>Weather Dashboard</h3>
-                    <p>Real-time weather data with hourly and 5-day forecasts. Search by city or use geolocation.</p>
+                    <h3>Weather Info</h3>
+                    <p>Real-time weather data with forecasts for any location worldwide</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📱</div>
-                    <h3>Fully Responsive</h3>
-                    <p>Works perfectly on desktop, tablet, and mobile. Beautiful UI that adapts to any screen size.</p>
+                    <h3>Responsive</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, and mobile</p>
                 </div>
             </div>
         </section>
     </div>
 
     <!-- Video Player Page -->
-    <div id="video-player" class="page">
+    <div id="player" class="page">
         <div class="container">
-            <header class="header">
+            <div class="page-header">
                 <h1>🎬 Video Player</h1>
-                <p>Paste video URL and play instantly</p>
-            </header>
-
-            <div class="search-section">
-                <div class="search-container">
-                    <input 
-                        type="text" 
-                        id="videoUrl" 
-                        class="search-input" 
-                        placeholder="Paste any video URL here (YouTube, Douyin, Red Note, etc)..."
-                    >
-                    <button id="loadBtn" class="btn btn-play">▶ Load Video</button>
-                </div>
-                <div id="videoStatus" class="status-message"></div>
+                <p>Stream videos from any source</p>
             </div>
 
-            <div class="player-section">
-                <!-- Video Container -->
-                <div class="player-container">
-                    <div id="playerWrapper" class="player-wrapper">
-                        <video id="videoPlayer" class="video-player" controls></video>
-                    </div>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="urlInput" class="input-field" placeholder="Enter video URL (MP4, WebM, YouTube, etc)">
+                    <button class="btn btn-play" onclick="loadVideo()">▶ Play</button>
                 </div>
-
-                <!-- Video Info -->
-                <div class="video-info" id="videoInfo" style="display:none;">
-                    <h3>📊 Video Information</h3>
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <label>Duration:</label>
-                            <span id="duration">--:--</span>
-                        </div>
-                        <div class="info-item">
-                            <label>Format:</label>
-                            <span id="format">--</span>
-                        </div>
-                        <div class="info-item">
-                            <label>Resolution:</label>
-                            <span id="resolution">--</span>
-                        </div>
-                    </div>
-                </div>
+                <div id="message" class="message"></div>
             </div>
 
-            <!-- Instructions -->
-            <div class="instructions">
-                <h3>ℹ️ How to Use:</h3>
+            <div class="player-box">
+                <video id="player" class="video-element" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="instructions-box">
+                <h3>📌 How to Use</h3>
                 <ol>
-                    <li>Copy a video URL (YouTube, Douyin, Red Note, or any video link)</li>
-                    <li>Paste it in the input field above</li>
-                    <li>Click "Load Video"</li>
-                    <li>Use the player controls to play, adjust volume, speed, and more</li>
+                    <li>Copy a video link (MP4 files work best)</li>
+                    <li>Paste it in the input field</li>
+                    <li>Click "Play" button</li>
+                    <li>Use video controls to play, pause, adjust volume, etc</li>
                 </ol>
-                <h4>📋 Supported Video Sources:</h4>
+                
+                <h3>✅ Supported Formats</h3>
                 <ul>
-                    <li>✅ Direct video URLs (.mp4, .webm, etc)</li>
-                    <li>✅ YouTube videos</li>
-                    <li>✅ Douyin videos</li>
-                    <li>✅ Red Note videos</li>
-                    <li>✅ Any platform with shareable links</li>
+                    <li>MP4 (.mp4)</li>
+                    <li>WebM (.webm)</li>
+                    <li>OGG (.ogg)</li>
+                    <li>MOV files</li>
                 </ul>
-                <h4>🎮 Player Controls:</h4>
-                <ul>
-                    <li>▶/⏸ - Play/Pause (Space key)</li>
-                    <li>🔊 - Volume control</li>
-                    <li>⏩ - Playback speed</li>
-                    <li>⛶ - Fullscreen (F key)</li>
-                    <li>📺 - Picture-in-Picture</li>
-                </ul>
+
+                <h3>🔗 Test Videos (Copy and paste these)</h3>
+                <div class="test-links">
+                    <div class="test-link-item">
+                        <span>Big Buck Bunny:</span>
+                        <code onclick="copyToClipboard(this)">https://www.w3schools.com/html/mov_bbb.mp4</code>
+                    </div>
+                    <div class="test-link-item">
+                        <span>Elephant Dream:</span>
+                        <code onclick="copyToClipboard(this)">http://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4</code>
+                    </div>
+                    <div class="test-link-item">
+                        <span>For Bigger Blazes:</span>
+                        <code onclick="copyToClipboard(this)">http://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4</code>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -137,62 +118,53 @@
     <!-- Weather Page -->
     <div id="weather" class="page">
         <div class="container">
-            <header class="header">
+            <div class="page-header">
                 <h1>🌤️ Weather Dashboard</h1>
                 <p>Real-time weather information</p>
-            </header>
+            </div>
 
-            <div class="search-section">
-                <div class="search-container">
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        class="search-input" 
-                        placeholder="Search city name or coordinates (lat, lon)..."
-                        autocomplete="off"
-                    >
-                    <button id="searchBtn" class="btn btn-play">🔍 Search</button>
-                    <button id="locationBtn" class="btn btn-secondary" title="Use my location">📍 My Location</button>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="cityInput" class="input-field" placeholder="Enter city name or coordinates (lat, lon)">
+                    <button class="btn btn-play" onclick="searchWeather()">🔍 Search</button>
+                    <button class="btn btn-secondary" onclick="getLocation()">📍 My Location</button>
                 </div>
-                <div id="weatherStatus" class="status-message"></div>
+                <div id="weatherMessage" class="message"></div>
             </div>
 
             <div id="weatherContent" style="display:none;">
-                <!-- Current Weather -->
-                <div class="weather-card current-weather">
-                    <div class="city-info">
-                        <h2 id="cityName">--</h2>
-                        <p id="weatherDesc" class="weather-desc">--</p>
-                        <p id="weatherCoords" class="coords">--</p>
-                    </div>
-                    <div class="temp-section">
-                        <div class="temp-display">
-                            <span id="currentTemp" class="temp">--°</span>
-                            <img id="weatherIcon" src="" alt="Weather" class="weather-icon">
+                <div class="weather-main">
+                    <div class="weather-card">
+                        <h2 id="cityName">Loading...</h2>
+                        <p id="description" class="description"></p>
+                        <div class="temp-section">
+                            <span id="temp" class="temp">--°</span>
+                            <img id="icon" src="" alt="" class="weather-icon">
                         </div>
-                        <div class="details-mini">
-                            <div class="detail">
-                                <span>💧 Humidity:</span>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span>💧 Humidity</span>
                                 <span id="humidity">--%</span>
                             </div>
-                            <div class="detail">
-                                <span>💨 Wind:</span>
+                            <div class="detail-item">
+                                <span>💨 Wind</span>
                                 <span id="wind">-- m/s</span>
                             </div>
-                            <div class="detail">
-                                <span>🌡️ Feels Like:</span>
+                            <div class="detail-item">
+                                <span>🌡️ Feels Like</span>
                                 <span id="feelsLike">--°</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>🔽 Pressure</span>
+                                <span id="pressure">-- mb</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Forecast -->
-                <div class="section">
+                <div class="forecast-section">
                     <h3>📅 5-Day Forecast</h3>
-                    <div id="forecastContainer" class="forecast-grid">
-                        <div class="skeleton-loader"></div>
-                    </div>
+                    <div id="forecast" class="forecast-grid"></div>
                 </div>
             </div>
         </div>

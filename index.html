@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Video Player - Douyin & Red Note</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Universal Video Player</h1>
+            <p>Play videos from Douyin & Red Note</p>
+        </header>
+
+        <div class="input-section">
+            <div class="link-input-group">
+                <input 
+                    type="text" 
+                    id="videoLink" 
+                    placeholder="Paste Douyin or Red Note link here..." 
+                    class="link-input"
+                >
+                <button id="pasteBtn" class="btn btn-paste">📋 Paste</button>
+                <button id="playBtn" class="btn btn-play">▶ Play</button>
+            </div>
+            <div id="linkStatus" class="link-status"></div>
+        </div>
+
+        <div class="player-container">
+            <video 
+                id="videoPlayer" 
+                class="video-player"
+                controls
+            ></video>
+            
+            <div class="custom-controls">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                    <input 
+                        type="range" 
+                        id="progressBar" 
+                        class="progress-input" 
+                        min="0" 
+                        max="100" 
+                        value="0"
+                    >
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-left">
+                        <button id="playPauseBtn" class="control-btn" title="Play/Pause">▶</button>
+                        <div class="volume-control">
+                            <button id="volumeBtn" class="control-btn" title="Mute">🔊</button>
+                            <input 
+                                type="range" 
+                                id="volumeSlider" 
+                                class="volume-slider" 
+                                min="0" 
+                                max="100" 
+                                value="100"
+                            >
+                        </div>
+                        <span id="timeDisplay" class="time-display">0:00 / 0:00</span>
+                    </div>
+
+                    <div class="controls-right">
+                        <select id="speedControl" class="control-select" title="Playback Speed">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+
+                        <button id="pipBtn" class="control-btn" title="Picture in Picture">📺</button>
+                        <button id="fullscreenBtn" class="control-btn" title="Fullscreen">⛶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ How to Use:</h3>
+            <ol>
+                <li>Copy a video link from Douyin or Red Note</li>
+                <li>Paste the link in the input field or click "Paste"</li>
+                <li>Click "Play" to load the video</li>
+                <li>Use the player controls to play, adjust volume, speed, and more</li>
+            </ol>
+
+            <h3>📋 Supported Formats:</h3>
+            <ul>
+                <li>Douyin: https://v.douyin.com/xxxxx</li>
+                <li>Red Note: http://xhslink.com/xxxxx</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
